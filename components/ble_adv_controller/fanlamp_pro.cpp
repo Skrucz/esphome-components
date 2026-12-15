@@ -115,7 +115,8 @@ bool FanLampEncoderV1::decode(uint8_t* buf, Command &cmd, ControllerParam_t & co
   if (data->command != 0x28 && !this->pair_arg_only_on_pair_ && data->args[2] != this->pair_arg3_) return false;
   if (data->command != 0x28 && this->pair_arg_only_on_pair_ && data->args[2] != 0) return false;
 
-  std::string decoded = esphome::format_hex_pretty(buf, this->len_);
+  char pretty[format_hex_pretty_size(MAX_PACKET_LEN)];
+  std::string decoded = esphome::format_hex_pretty_to(pretty, buf, this->len_);
   uint16_t seed = htons(data->seed);
   uint8_t seed8 = static_cast<uint8_t>(seed & 0xFF);
   ENSURE_EQ(data->r2, this->xor1_ ? seed8 ^ 1 : seed8, "Decoded KO (r2) - %s", decoded.c_str());
@@ -282,7 +283,8 @@ bool FanLampEncoderV2::decode(uint8_t* buf, Command &cmd, ControllerParam_t & co
   if (this->with_sign_ && data->sign == 0x0000) return false;
   if (!this->with_sign_ && data->sign != 0x0000) return false;
 
-  std::string decoded = esphome::format_hex_pretty(buf, this->len_);
+  char pretty[format_hex_pretty_size(MAX_PACKET_LEN)];
+  std::string decoded = esphome::format_hex_pretty_to(pretty, buf, this->len_);
   ENSURE_EQ(crc16, data->crc16, "Decoded KO (crc16) - %s", decoded.c_str());
 
   if (this->with_sign_) {

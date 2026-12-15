@@ -25,7 +25,8 @@ void BleAdvLight::set_traits(float cold_white_temperature, float warm_white_temp
 
 void BleAdvLight::setup() {
   if (this->get_parent()->is_show_config()) {
-    this->number_min_brightness_.init("Min Brightness", this->get_name());
+    char buf[ENTITY_NAME_BUF_SIZE];
+    this->number_min_brightness_.init("Min Brightness", this->get_name_to(buf));
   }
 }
 
